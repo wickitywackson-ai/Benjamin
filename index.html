@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benjamin - Turn Your Spare Time into Cash</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e8e8e8 0%, #f5f5f5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+        
+        .card {
+            background: linear-gradient(180deg, #5eead4 0%, #06b6d4 50%, #e0e7ff 100%);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            max-width: 100%;
+            width: 100%;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #14b8a6 0%, #06b6d4 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .logo-text {
+            font-weight: 600;
+            font-size: 18px;
+            color: #1f2937;
+        }
+        
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .menu span {
+            width: 22px;
+            height: 3px;
+            background: #9ca3af;
+            border-radius: 2px;
+        }
+        
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+        
+        .phone-section {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+            min-height: 380px;
+        }
+        
+        .phone {
+            width: 180px;
+            height: 360px;
+            background: #1f2937;
+            border-radius: 35px;
+            border: 8px solid #111827;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transform: perspective(1000px) rotateY(-30deg) rotateX(8deg);
+            position: relative;
+        }
+        
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 22px;
+            background: #111827;
+            border-radius: 0 0 15px 15px;
+            z-index: 10;
+        }
+        
+        .screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #5eead4 0%, #06b6d4 50%, #f3f4f6 100%);
+            padding: 30px 15px 15px;
+        }
+        
+        .screen-header {
+            text-align: center;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        
+        .screen-content {
+            background: white;
+            border-radius: 18px;
+            padding: 10px;
+            height: 240px;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            padding: 6px;
+            background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            border-radius: 10px;
+        }
+        
+        .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #c084fc 0%, #9333ea 100%);
+        }
+        
+        .user-info {
+            flex: 1;
+        }
+        
+        .user-name {
+            font-size: 8px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .user-status {
+            font-size: 6px;
+            color: #6b7280;
+        }
+        
+        .activities {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .activity {
+            background: #f9fafb;
+            padding: 5px 6px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .activity-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+        }
+        
+        .activity-info {
+            flex: 1;
+            margin-left: 5px;
+        }
+        
+        .activity-title {
+            font-size: 6px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .activity-desc {
+            font-size: 5px;
+            color: #9ca3af;
+        }
+        
+        .activity-amount {
+            font-size: 7px;
+            font-weight: 700;
+            color: #059669;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 6px 0;
+            margin-top: 6px;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .nav-icon {
+            font-size: 12px;
+            opacity: 0.4;
+        }
+        
+        .nav-icon.active {
+            opacity: 1;
+        }
+        
+        /* Floating badges - ALL THE SAME SIZE */
+        .badge {
+            position: absolute;
+            background: white;
+            padding: 10px 14px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        .badge-icon {
+            font-size: 18px;
+        }
+        
+        .badge-survey {
+            top: 60px;
+            left: 25px;
+        }
+        
+        .badge-reward {
+            bottom: 95px;
+            left: 20px;
+        }
+        
+        .badge-game {
+            top: 140px;
+            right: 25px;
+        }
+        
+        .badge-timer {
+            bottom: 120px;
+            right: 20px;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .stars {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .star {
+            color: #14b8a6;
+            font-size: 18px;
+        }
+        
+        .rating-text {
+            font-size: 13px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .free {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            color: #14b8a6;
+            font-weight: 500;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #6366f1 0%, #14b8a6 100%);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        @media (max-width: 430px) {
+            body {
+                padding: 10px;
+            }
+            
+            .card {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 20px;
+            }
+            
+            .phone {
+                width: 130px;
+                height: 260px;
+            }
+            
+            .screen-content {
+                height: 170px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">B</div>
+                <span class="logo-text">Benjamin</span>
+            </div>
+            <div class="menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        
+        <h1>Turn Your Spare Time into Cash</h1>
+        
+        <div class="phone-section">
+            <div class="phone">
+                <div class="notch"></div>
+                <div class="screen">
+                    <div class="screen-header">Gaming</div>
+                    <div class="screen-content">
+                        <div class="user-profile">
+                            <div class="avatar"></div>
+                            <div class="user-info">
+                                <div class="user-name">Mike Johnson</div>
+                                <div class="user-status">Playing now</div>
+                            </div>
+                        </div>
+                        <div class="activities">
+                            <div class="activity">
+                                <div class="activity-icon" style="background: #e0e7ff;">🎮</div>
+                                <div class="activity-info">
+                                    <div class="activity-title">Puzzle Challenge</div>
+                                    <div class="activity-desc">Level completed</div>
+                                </div>
+                                <div class="activity-amount">+$3.50</div>
+                            </div>
+                            <div class="activity">
+                                <div class="activity-icon" style="background: #fef3c7;">🏆</div>
+                                <div class="activity-info">
+                                    <div class="activity-title">Tournament Win</div>
+                                    <div class="activity-desc">Top 10 finish</div>
+                                </div>
+                                <div class="activity-amount">+$8.00</div>
+                            </div>
+                            <div class="activity">
+                                <div class="activity-icon" style="background: #d1fae5;">📝</div>
+                                <div class="activity-info">
+                                    <div class="activity-title">Survey Complete</div>
+                                    <div class="activity-desc">5 min survey</div>
+                                </div>
+                                <div class="activity-amount">+$1.25</div>
+                            </div>
+                        </div>
+                        <div class="nav">
+                            <div class="nav-icon">🏠</div>
+                            <div class="nav-icon active">🎮</div>
+                            <div class="nav-icon">💰</div>
+                            <div class="nav-icon">👤</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Floating badges - all same size -->
+            <div class="badge badge-survey">
+                <span class="badge-icon">📝</span>
+                <span>+$3.10</span>
+            </div>
+            
+            <div class="badge badge-reward">
+                <span class="badge-icon">🎯</span>
+                <span>+$3.00</span>
+            </div>
+            
+            <div class="badge badge-game">
+                <span class="badge-icon">🎮</span>
+                <span>+$8.00</span>
+            </div>
+            
+            <div class="badge badge-timer">
+                <span class="badge-icon">⏱️</span>
+                <span>+$20mins</span>
+            </div>
+        </div>
+        
+        <div class="rating">
+            <div class="stars">
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="rating-text">4.5</span>
+                <span class="rating-text">(86K reviews)</span>
+            </div>
+            <div class="free">
+                <span>✓</span>
+                <span>Free to join</span>
+            </div>
+        </div>
+        
+        <a href="https://glctrk.org/aff_c?offer_id=3508&aff_id=12909" class="btn">
+            Download on the App Store
+        </a>
+    </div>
+</body>
+</html>
